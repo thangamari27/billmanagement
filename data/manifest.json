@@ -1,0 +1,819 @@
+{
+  "store": {
+    "name": "Handmade Holics",
+    "description": "Handmade Crafts and Decor Items",
+    "stallRent": 3000,
+    "stallRentPaid": 1500,
+    "stallRentDate": "01.12.2025"
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Bead bowl",
+      "category": "Bowls",
+      "price": 300,
+      "stock": 10
+    },
+    {
+      "id": 2,
+      "name": "Red bowl",
+      "category": "Bowls",
+      "price": 200,
+      "stock": 5
+    },
+    {
+      "id": 3,
+      "name": "Multicolor bowl",
+      "category": "Bowls",
+      "price": 100,
+      "stock": 8
+    },
+    {
+      "id": 4,
+      "name": "Yellow,red bowl",
+      "category": "Bowls",
+      "price": 100,
+      "stock": 6
+    },
+    {
+      "id": 5,
+      "name": "Cross bowl yellow,green",
+      "category": "Bowls",
+      "price": 150,
+      "stock": 4
+    },
+    {
+      "id": 6,
+      "name": "Mango shape bowl",
+      "category": "Bowls",
+      "price": 100,
+      "stock": 7
+    },
+    {
+      "id": 7,
+      "name": "Apple bowl",
+      "category": "Bowls",
+      "price": 80,
+      "stock": 5
+    },
+    {
+      "id": 8,
+      "name": "Lotus bowl (F.S)",
+      "category": "Bowls",
+      "price": 150,
+      "stock": 3
+    },
+    {
+      "id": 9,
+      "name": "Heart shape small bowl",
+      "category": "Bowls",
+      "price": 30,
+      "stock": 15
+    },
+    {
+      "id": 10,
+      "name": "Amla bowl (5 pieces)",
+      "category": "Bowls",
+      "price": 150,
+      "stock": 2
+    },
+    {
+      "id": 11,
+      "name": "Round tray",
+      "category": "Bowls",
+      "price": 100,
+      "stock": 4
+    },
+    {
+      "id": 12,
+      "name": "Kutty pink bowl",
+      "category": "Bowls",
+      "price": 30,
+      "stock": 10
+    },
+    {
+      "id": 13,
+      "name": "Box bowl",
+      "category": "Bowls",
+      "price": 35,
+      "stock": 8
+    },
+    {
+      "id": 14,
+      "name": "Triangle bowl with fruits",
+      "category": "Bowls",
+      "price": 250,
+      "stock": 2
+    },
+    {
+      "id": 15,
+      "name": "Pongal paanai,karumbu",
+      "category": "Bowls",
+      "price": 150,
+      "stock": 3
+    },
+    {
+      "id": 16,
+      "name": "Blue,red kutty bowl",
+      "category": "Bowls",
+      "price": 35,
+      "stock": 12
+    },
+    {
+      "id": 17,
+      "name": "Tortoise",
+      "category": "Toys & Decor",
+      "price": 30,
+      "stock": 15
+    },
+    {
+      "id": 18,
+      "name": "Rattle",
+      "category": "Toys & Decor",
+      "price": 100,
+      "stock": 14
+    },
+    {
+      "id": 19,
+      "name": "Small Rattle",
+      "category": "Toys & Decor",
+      "price": 50,
+      "stock": 2
+    },
+    {
+      "id": 20,
+      "name": "Horse",
+      "category": "Toys & Decor",
+      "price": 250,
+      "stock": 2
+    },
+    {
+      "id": 21,
+      "name": "Dog",
+      "category": "Toys & Decor",
+      "price": 180,
+      "stock": 2
+    },
+    {
+      "id": 22,
+      "name": "Lion",
+      "category": "Toys & Decor",
+      "price": 100,
+      "stock": 1
+    },
+    {
+      "id": 23,
+      "name": "Peacock",
+      "category": "Toys & Decor",
+      "price": 100,
+      "stock": 1
+    },
+    {
+      "id": 24,
+      "name": "Flower vase with 2 Rose",
+      "category": "Toys & Decor",
+      "price": 100,
+      "stock": 1
+    },
+    {
+      "id": 25,
+      "name": "Red big heart",
+      "category": "Toys & Decor",
+      "price": 50,
+      "stock": 1
+    },
+    {
+      "id": 26,
+      "name": "Kutty black koodai",
+      "category": "Toys & Decor",
+      "price": 30,
+      "stock": 1
+    },
+    {
+      "id": 27,
+      "name": "Man figurine",
+      "category": "Toys & Decor",
+      "price": 75,
+      "stock": 1
+    },
+    {
+      "id": 28,
+      "name": "Parrot",
+      "category": "Toys & Decor",
+      "price": 60,
+      "stock": 1
+    },
+    {
+      "id": 29,
+      "name": "Dice",
+      "category": "Toys & Decor",
+      "price": 30,
+      "stock": 1
+    },
+    {
+      "id": 30,
+      "name": "Hibiscus",
+      "category": "Flowers",
+      "price": 40,
+      "stock": 4
+    },
+    {
+      "id": 31,
+      "name": "Calla Lilly pink",
+      "category": "Flowers",
+      "price": 20,
+      "stock": 5
+    },
+    {
+      "id": 32,
+      "name": "Orange calla Lilly",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 5
+    },
+    {
+      "id": 33,
+      "name": "Violet Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 4
+    },
+    {
+      "id": 34,
+      "name": "Lite violet Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 4
+    },
+    {
+      "id": 35,
+      "name": "Dark blue Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 4
+    },
+    {
+      "id": 36,
+      "name": "Lite blue Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 5
+    },
+    {
+      "id": 37,
+      "name": "Red Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 4
+    },
+    {
+      "id": 38,
+      "name": "White Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 4
+    },
+    {
+      "id": 39,
+      "name": "Sandal Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 4
+    },
+    {
+      "id": 40,
+      "name": "Yellow Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 1
+    },
+    {
+      "id": 41,
+      "name": "Lite pink Rose",
+      "category": "Flowers",
+      "price": 30,
+      "stock": 1
+    },
+    {
+      "id": 42,
+      "name": "Blue cross koodai",
+      "category": "Basket",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "id": 43,
+      "name": "Pink,green koodai",
+      "category": "Basket",
+      "price": 250,
+      "stock": 1
+    },
+    {
+      "id": 44,
+      "name": "Blue,silver koodai",
+      "category": "Basket",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "id": 45,
+      "name": "Pink,green small basket",
+      "category": "Basket",
+      "price": 100,
+      "stock": 1
+    },
+    {
+      "id": 46,
+      "name": "Flower Pooja basket",
+      "category": "Basket",
+      "price": 150,
+      "stock": 1
+    },
+    {
+      "id": 47,
+      "name": "Violet,white Pooja basket",
+      "category": "Basket",
+      "price": 150,
+      "stock": 1
+    },
+    {
+      "id": 48,
+      "name": "Violet,silver basket",
+      "category": "Basket",
+      "price": 150,
+      "stock": 1
+    },
+    {
+      "id": 49,
+      "name": "Lunch basket",
+      "category": "Basket",
+      "price": 400,
+      "stock": 1
+    },
+    {
+      "id": 50,
+      "name": "Heart Keychain",
+      "category": "Keychain",
+      "price": 20,
+      "stock": 61
+    },
+    {
+      "id": 51,
+      "name": "Big heart Keychain",
+      "category": "Keychain",
+      "price": 30,
+      "stock": 14
+    },
+    {
+      "id": 52,
+      "name": "N,L Keychain",
+      "category": "Keychain",
+      "price": 20,
+      "stock": 2
+    },
+    {
+      "id": 53,
+      "name": "Ball Keychain",
+      "category": "Keychain",
+      "price": 20,
+      "stock": 1
+    },
+    {
+      "id": 54,
+      "name": "Bow Keychain",
+      "category": "Keychain",
+      "price": 20,
+      "stock": 1
+    },
+    {
+      "id": 55,
+      "name": "Flower Keychain",
+      "category": "Keychain",
+      "price": 20,
+      "stock": 3
+    },
+    {
+      "id": 56,
+      "name": "Star keychain",
+      "category": "Keychain",
+      "price": 10,
+      "stock": 6
+    },
+    {
+      "id": 57,
+      "name": "3 heart keychain",
+      "category": "Keychain",
+      "price": 40,
+      "stock": 1
+    },
+    {
+      "id": 58,
+      "name": "Hanging keychain",
+      "category": "Keychain",
+      "price": 30,
+      "stock": 3
+    },
+    {
+      "id": 59,
+      "name": "Ganesha Stand",
+      "category": "Resin",
+      "price": 150,
+      "stock": 20
+    },
+    {
+      "id": 60,
+      "name": "Muruga Stand",
+      "category": "Resin",
+      "price": 150,
+      "stock": 9
+    },
+    {
+      "id": 61,
+      "name": "Shiva Stand",
+      "category": "Resin",
+      "price": 150,
+      "stock": 3
+    },
+    {
+      "id": 62,
+      "name": "Radha Krishna Stand",
+      "category": "Resin",
+      "price": 150,
+      "stock": 5
+    },
+    {
+      "id": 63,
+      "name": "Muruga,Ganesha Stand",
+      "category": "Resin",
+      "price": 150,
+      "stock": 3
+    },
+    {
+      "id": 64,
+      "name": "Radha Krishna Figurine",
+      "category": "Resin",
+      "price": 250,
+      "stock": 1
+    },
+    {
+      "id": 65,
+      "name": "Muruga Wood Stand",
+      "category": "Resin",
+      "price": 200,
+      "stock": 2
+    },
+    {
+      "id": 66,
+      "name": "Radha Krishna Wood Stand",
+      "category": "Resin",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "id": 67,
+      "name": "Ganesha,Muruga Wood Stand",
+      "category": "Resin",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "id": 68,
+      "name": "Akka,Thambi Wood Stand",
+      "category": "Resin",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "id": 69,
+      "name": "Ganesha Wood Stand",
+      "category": "Resin",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "id": 70,
+      "name": "Photo Resin Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 1
+    },
+    {
+      "id": 71,
+      "name": "Ganesha Resin Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 2
+    },
+    {
+      "id": 72,
+      "name": "Muruga Resin Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 6
+    },
+    {
+      "id": 73,
+      "name": "Radha Krishna Resin Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 2
+    },
+    {
+      "id": 74,
+      "name": "Ganesha,Muruga Resin Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 1
+    },
+    {
+      "id": 75,
+      "name": "Lord Shiva Resin Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 1
+    },
+    {
+      "id": 76,
+      "name": "Law Resin Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 1
+    },
+    {
+      "id": 77,
+      "name": "Naruto Dog Tag",
+      "category": "Resin",
+      "price": 70,
+      "stock": 1
+    },
+    {
+      "id": 78,
+      "name": "Writing Resin Keychain",
+      "category": "Resin",
+      "price": 50,
+      "stock": 1
+    },
+    {
+      "id": 79,
+      "name": "Amma Resin Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 3
+    },
+    {
+      "id": 80,
+      "name": "Appa,Muruga,Akka Thambi,PK Keychain",
+      "category": "Resin",
+      "price": 70,
+      "stock": 1
+    },
+    {
+      "id": 81,
+      "name": "Letter A Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 7
+    },
+    {
+      "id": 82,
+      "name": "Letter B Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 9
+    },
+    {
+      "id": 83,
+      "name": "Letter C Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 6
+    },
+    {
+      "id": 84,
+      "name": "Letter D Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 7
+    },
+    {
+      "id": 85,
+      "name": "Letter E Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 8
+    },
+    {
+      "id": 86,
+      "name": "Letter F Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 9
+    },
+    {
+      "id": 87,
+      "name": "Letter G Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 7
+    },
+    {
+      "id": 88,
+      "name": "Letter H Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 6
+    },
+    {
+      "id": 89,
+      "name": "Letter I Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 3
+    },
+    {
+      "id": 90,
+      "name": "Letter J Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 5
+    },
+    {
+      "id": 91,
+      "name": "Letter K Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 5
+    },
+    {
+      "id": 92,
+      "name": "Letter L Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 5
+    },
+    {
+      "id": 93,
+      "name": "Letter M Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 7
+    },
+    {
+      "id": 94,
+      "name": "Letter N Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 8
+    },
+    {
+      "id": 95,
+      "name": "Letter P Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 7
+    },
+    {
+      "id": 96,
+      "name": "Letter R Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 9
+    },
+    {
+      "id": 97,
+      "name": "Letter S Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 7
+    },
+    {
+      "id": 98,
+      "name": "Letter T Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 10
+    },
+    {
+      "id": 99,
+      "name": "Letter U Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 2
+    },
+    {
+      "id": 100,
+      "name": "Letter V Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 7
+    },
+    {
+      "id": 101,
+      "name": "Letter Y Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 2
+    },
+    {
+      "id": 102,
+      "name": "Letter Z Keychain",
+      "category": "Resin",
+      "price": 60,
+      "stock": 2
+    },
+    {
+      "id": 103,
+      "name": "Dream catcher",
+      "category": "Decor",
+      "price": 55,
+      "stock": 61
+    },
+    {
+      "id": 104,
+      "name": "Peacock feather",
+      "category": "Decor",
+      "price": 70,
+      "stock": 10
+    },
+    {
+      "id": 105,
+      "name": "Macrame",
+      "category": "Macrame",
+      "price": 60,
+      "stock": 3
+    },
+    {
+      "id": 106,
+      "name": "7 days 7 color Bracelet",
+      "category": "Bracelet",
+      "price": 350,
+      "stock": 1
+    },
+    {
+      "id": 107,
+      "name": "Magnet Bracelet",
+      "category": "Bracelet",
+      "price": 150,
+      "stock": 3
+    },
+    {
+      "id": 108,
+      "name": "Normal Bracelet",
+      "category": "Bracelet",
+      "price": 50,
+      "stock": 17
+    },
+    {
+      "id": 109,
+      "name": "Chain,chakari Bracelet",
+      "category": "Bracelet",
+      "price": 60,
+      "stock": 9
+    },
+    {
+      "id": 110,
+      "name": "Watch double layer Bracelet",
+      "category": "Bracelet",
+      "price": 100,
+      "stock": 1
+    },
+    {
+      "id": 111,
+      "name": "Phone tag",
+      "category": "Accessories",
+      "price": 40,
+      "stock": 5
+    },
+    {
+      "id": 112,
+      "name": "Name Keychain",
+      "category": "Keychain",
+      "price": 50,
+      "stock": 10
+    }
+  ],
+  "categories": [
+    "All",
+    "Bowls",
+    "Toys & Decor",
+    "Flowers",
+    "Basket",
+    "Keychain",
+    "Resin",
+    "Macrame",
+    "Bracelet",
+    "Decor",
+    "Accessories"
+  ],
+  "settings": {
+    "storeName": "Handmade Holics",
+    "upiId": "handmadeholics@upi",
+    "securityPin": "0000",
+    "taxRate": 0,
+    "currency": "₹",
+    "currencyCode": "INR"
+  },
+  "sales": [],
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-01"
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handmade Holics POS</title>
+    <meta name="description" content="Point of Sale system for Handmade Holics">
+    <meta name="theme-color" content="#17A2B8">
+    <link rel="manifest" href="./data/manifest.json">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#17A2B8",
+                        secondary: "#FF7E33",
+                        dark: "#1E293B"
+                    }
+                }
+            }
+        }
+    </script>
+   
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- App Header -->
+    <header class="bg-white shadow-sm py-3 px-4 sticky top-0 z-10">
+        <div class="relative">
+            <input type="text" id="product-search" placeholder="Search items..." 
+                class="w-full p-2 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                autofocus>
+            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+        </div>
+    </header>
+
+    <!-- Storage Warning (hidden by default) -->
+    <div id="storage-warning" class="storage-warning hidden">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span id="storage-warning-message">Storage is almost full. Please export your data.</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 pb-24">
+        <!-- Quick Sale Screen -->
+        <div id="pos-screen">
+            <div class="category-chips mb-1">
+                <button class="category-chip px-4 py-2 rounded-full bg-primary text-white whitespace-nowrap mr-2" data-category="All">All</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Bowls">Bowls</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Toys & Decor">Toys & Decor</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Flowers">Flowers</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Basket">Basket</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Keychain">Keychain</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Resin">Resin</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Macrame">Macrame</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Bracelet">Bracelet</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Decor">Decor</button>
+                <button class="category-chip px-4 py-2 rounded-full bg-gray-200 text-gray-700 whitespace-nowrap mr-2" data-category="Accessories">Accessories</button>
+            </div>
+            <div class="scroll-indicator"></div>
+            
+            <div class="product-grid grid grid-cols-2 lg:grid-cols-4 gap-4 mt-2" id="product-list">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Products Management Screen (hidden by default) -->
+        <div id="products-screen" class="hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-semibold">Products</h2>
+                <button id="add-product-btn" class="bg-primary text-white px-4 py-2 rounded-lg">
+                    <i class="fas fa-plus mr-1"></i> Add New
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div id="products-table-container" class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body" class="bg-white divide-y divide-gray-200">
+                            <!-- Products will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Screen (hidden by default) -->
+        <div id="reports-screen" class="hidden">
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-sm font-medium text-gray-500">Today's Sales</h3>
+                    <p class="text-2xl font-bold" id="today-sales">₹0</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-sm font-medium text-gray-500">Total Revenue</h3>
+                    <p class="text-2xl font-bold" id="total-revenue">₹0</p>
+                </div>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow mb-4">
+                <h3 class="text-lg font-semibold mb-4">Weekly Sales</h3>
+                <div class="h-64 bg-gray-100 rounded flex items-center justify-center">
+                    <p class="text-gray-500">Sales chart will appear here</p>
+                </div>
+            </div>
+            
+            <button id="download-monthly-report" class="w-full bg-primary text-white py-2 rounded-lg mb-4">
+                <i class="fas fa-file-pdf mr-2"></i> Download Monthly Report
+            </button>
+        </div>
+
+        <!-- Settings Screen (hidden by default) -->
+        <div id="settings-screen" class="hidden">
+            <div class="bg-white p-4 rounded-lg shadow mb-4">
+                <h3 class="text-lg font-semibold mb-4">Store Configuration</h3>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Store Name</label>
+                    <input type="text" id="store-name" class="w-full p-2 border border-gray-300 rounded" value="Handmade Holics">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">UPI ID</label>
+                    <input type="text" id="upi-id" class="w-full p-2 border border-gray-300 rounded" placeholder="yourname@upi">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Security PIN</label>
+                    <input type="password" id="security-pin" class="w-full p-2 border border-gray-300 rounded" placeholder="Enter 4-digit PIN">
+                </div>
+                
+                <button id="save-settings-btn" class="w-full bg-primary text-white py-2 rounded-lg">Save Settings</button>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-4">Data Management</h3>
+                <button id="export-data-btn" class="w-full bg-gray-200 text-gray-800 py-2 rounded-lg mb-2">Export Data</button>
+                <button id="import-data-btn" class="w-full bg-gray-200 text-gray-800 py-2 rounded-lg">Import Data</button>
+                <button id="clear-data-btn" class="w-full bg-red-100 text-red-800 py-2 rounded-lg mt-2">Clear All Data</button>
+            </div>
+        </div>
+
+        <!-- Add/Edit Product Modal -->
+        <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center modal-overlay">
+            <div class="bg-white rounded-lg w-full max-w-md modal-content m-4">
+                <div class="p-4 border-b flex justify-between items-center">
+                    <h3 class="text-lg font-semibold" id="product-modal-title">Add New Product</h3>
+                    <button id="close-product-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="p-4 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
+                        <input type="text" id="product-name" class="w-full p-2 border border-gray-300 rounded">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select id="product-category" class="w-full p-2 border border-gray-300 rounded">
+                            <option value="Bowls">Bowls</option>
+                            <option value="Toys & Decor">Toys & Decor</option>
+                            <option value="Flowers">Flowers</option>
+                            <option value="Basket">Basket</option>
+                            <option value="Keychain">Keychain</option>
+                            <option value="Resin">Resin</option>
+                            <option value="Macrame">Macrame</option>
+                            <option value="Bracelet">Bracelet</option>
+                            <option value="Decor">Decor</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Price (₹)</label>
+                        <input type="number" id="product-price" class="w-full p-2 border border-gray-300 rounded">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
+                        <input type="number" id="product-stock" class="w-full p-2 border border-gray-300 rounded">
+                    </div>
+                </div>
+                
+                <div class="p-4 border-t flex justify-end space-x-2">
+                    <button class="px-4 py-2 border border-gray-300 rounded-lg" id="cancel-product-btn">Cancel</button>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg" id="save-product-btn">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Modal -->
+        <div id="cart-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center modal-overlay">
+            <div class="bg-white rounded-lg w-full max-w-md modal-content m-4">
+                <div class="p-4 border-b flex justify-between items-center">
+                    <h3 class="text-lg font-semibold">Current Sale</h3>
+                    <button id="close-cart-btn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="p-4 overflow-y-auto max-h-[60vh]" id="cart-items">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                
+                <div class="p-4 border-t">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-medium text-lg">Total:</span>
+                        <span id="cart-subtotal" class="font-bold text-xl">₹0</span>
+                    </div>
+                    
+                    <button class="w-full bg-primary text-white py-3 rounded-lg" id="proceed-to-pay-btn">
+                        Proceed to Pay
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div id="payment-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center modal-overlay">
+            <div class="bg-white rounded-lg w-full max-w-md modal-content m-4">
+                <div class="p-4 border-b flex justify-between items-center">
+                    <h3 class="text-lg font-semibold" id="payment-method-title">Payment</h3>
+                    <button id="close-payment-btn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="p-4 space-y-4" id="payment-content">
+                    <!-- Payment content will be loaded here -->
+                </div>
+                
+                <div class="p-4 border-t flex justify-end space-x-2">
+                    <button class="px-4 py-2 border border-gray-300 rounded-lg" id="cancel-payment-btn">Cancel</button>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg" id="confirm-payment-btn">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Options Modal -->
+        <div id="receipt-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center modal-overlay">
+            <div class="bg-white rounded-lg w-full max-w-md modal-content m-4">
+                <div class="p-4 border-b flex justify-between items-center">
+                    <h3 class="text-lg font-semibold">Receipt Options</h3>
+                    <button id="close-receipt-btn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="p-4 space-y-4">
+                    <p class="text-gray-600">Payment processed successfully! Would you like to download the receipt?</p>
+                    
+                    <div class="flex space-x-2">
+                        <button class="flex-1 bg-gray-200 text-gray-800 py-2 rounded-lg" id="skip-receipt-btn">
+                            Skip
+                        </button>
+                        <button class="flex-1 bg-primary text-white py-2 rounded-lg" id="download-receipt-btn">
+                            <i class="fas fa-download mr-1"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center modal-overlay">
+            <div class="bg-white rounded-lg w-full max-w-md modal-content m-4">
+                <div class="p-4 border-b">
+                    <h3 class="text-lg font-semibold" id="confirm-modal-title">Confirm Action</h3>
+                </div>
+                
+                <div class="p-4" id="confirm-modal-message">
+                    Are you sure you want to perform this action?
+                </div>
+                
+                <div class="p-4 border-t flex justify-end space-x-2">
+                    <button class="px-4 py-2 border border-gray-300 rounded-lg" id="cancel-confirm-btn">Cancel</button>
+                    <button class="px-4 py-2 bg-red-500 text-white rounded-lg" id="proceed-confirm-btn">Proceed</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Cart Summary -->
+    <div id="cart-summary" class="cart-summary hidden">
+        <div>
+            <span id="cart-summary-count">0 items</span>
+            <span id="cart-summary-total">₹0</span>
+        </div>
+        <button id="view-cart-btn" class="cart-summary-btn">
+            View Cart <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white shadow-lg flex justify-around items-center py-3 border-t border-gray-200 z-10">
+        <button class="nav-btn active" data-screen="pos">
+            <i class="fas fa-shopping-cart text-primary text-xl"></i>
+            <span class="text-xs mt-1 text-primary">POS</span>
+        </button>
+        <button class="nav-btn" data-screen="products">
+            <i class="fas fa-store text-gray-500 text-xl"></i>
+            <span class="text-xs mt-1 text-gray-500">Products</span>
+        </button>
+        <button class="nav-btn" data-screen="reports">
+            <i class="fas fa-chart-bar text-gray-500 text-xl"></i>
+            <span class="text-xs mt-1 text-gray-500">Reports</span>
+        </button>
+        <button class="nav-btn" data-screen="settings">
+            <i class="fas fa-cog text-gray-500 text-xl"></i>
+            <span class="text-xs mt-1 text-gray-500">Settings</span>
+        </button>
+    </nav>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="./script.js"></script>
+    
+</body>
+</html>
